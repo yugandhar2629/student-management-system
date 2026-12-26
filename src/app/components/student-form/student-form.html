@@ -1,0 +1,83 @@
+
+<div class="form-page">
+
+  <div class="page-heading">
+    <p class="eyebrow">STUDENT MANAGEMENT</p>
+    <h1>Add New Student</h1>
+    <p>Enter the student's information to register a new record.</p>
+  </div>
+
+  <div class="form-card">
+
+    <div class="form-card-heading">
+      <div class="form-icon">＋</div>
+      <div>
+        <h2>Student Information</h2>
+        <p>Fill in all the required details below.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="addStudent()" ngNativeValidate>
+
+      <div class="input-group">
+        <label>Full Name</label>
+        <input
+          type="text"
+          name="fullName"
+          [(ngModel)]="student.fullName"
+          placeholder="Enter full name"
+          minlength="3"
+          maxlength="50"
+          pattern="[A-Za-z ]+"
+          title="Name must contain only letters and spaces"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="student.email"
+          placeholder="example@email.com"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label>Course</label>
+        <input
+          type="text"
+          name="course"
+          [(ngModel)]="student.course"
+          placeholder="Enter course name"
+          minlength="2"
+          maxlength="50"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label>Age</label>
+        <input
+          type="number"
+          name="age"
+          [(ngModel)]="student.age"
+          placeholder="Enter age"
+          min="16"
+          max="100"
+          step="1"
+          required
+        >
+      </div>
+
+      <button type="submit" class="submit-button">
+        Add Student
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
